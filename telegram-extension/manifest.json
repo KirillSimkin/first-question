@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Первый вопрос — Telegram и поиск Instagram",
+  "version": "0.3.2",
+  "description": "Поиск публичных профилей через открытую вкладку Instagram и подключение Telegram Web к локальному приложению.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:4173/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:4173/*"
+      ],
+      "js": [
+        "pair.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://web.telegram.org/a/*",
+        "https://web.telegram.org/k/*"
+      ],
+      "js": [
+        "telegram.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "instagram.js"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
