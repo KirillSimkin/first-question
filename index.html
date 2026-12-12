@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Первый вопрос</title>
+<style>
+:root{color-scheme:light;--ink:#202846;--muted:#535d76;--line:#d9dfea;--paper:#f0f3f9;--accent:#253fc1;--tint:#e7ebff}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,100% - 36px);margin:38px auto 60px}header{border-top:5px solid var(--accent);padding:24px 0;display:grid;grid-template-columns:1fr auto;gap:12px}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,6vw,64px);line-height:1.04;letter-spacing:-.05em}h2{font-size:21px;letter-spacing:-.025em}header p,.hint{color:var(--muted);margin-top:8px}.mode{align-self:start;padding:5px 12px;border:1px solid #aebafa;color:#253599;background:var(--tint);white-space:nowrap;font-size:13px;border-radius:20px}
+.layout{display:grid;grid-template-columns:minmax(255px,1fr) minmax(0,2fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}
+form>label,legend{font-weight:650}fieldset{margin:18px 0;border:0;padding:0}.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.choices label{padding:5px 10px;border:1px solid var(--line);border-radius:20px;font-size:14px}.choices label:has(input:checked){background:var(--tint);border-color:#aebafa}input{accent-color:var(--accent)}
+textarea{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #aeb8ce;border-radius:8px;font:inherit;color:inherit;resize:vertical}button{font:inherit;font-weight:650;border:1px solid transparent;border-radius:9px;padding:9px 13px;cursor:pointer;background:var(--tint);color:var(--accent)}button.primary{background:var(--accent);color:white;width:100%}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #7187f7;outline-offset:3px}
+.heading,.row-head,.actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.hint,small{font-size:14px}.steps{display:grid;grid-template-columns:repeat(4,1fr);padding:0;gap:5px;margin:17px 0;list-style:none}.steps li{border-top:3px solid var(--line);padding-top:6px;color:var(--muted);font-size:13px}.steps .active{border-color:var(--accent);color:var(--accent);font-weight:700}
+.item{border-top:1px solid var(--line);padding:14px 0}.item:last-child{padding-bottom:0}.item p{margin:6px 0}.item summary{cursor:pointer}.state{color:#254767;background:#edf3fa;border-radius:12px;padding:2px 8px;font-size:13px}.item .actions{justify-content:flex-start;margin-top:8px}#status{min-height:1.5em;margin:10px 0;color:var(--muted)}#report{margin-top:16px}#report p{margin:6px 0}.notice{margin-top:12px;color:var(--muted)} .links{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}.links a{color:var(--accent)} #days{width:5em;padding:5px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.settings{margin-bottom:20px}.settings>summary{cursor:pointer;font-size:21px;font-weight:650}.key-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}.key-input{display:block;width:100%;margin:8px 0;padding:10px;border:1px solid #aeb8ce;border-radius:8px;font:inherit}.key-status{min-height:1.5em;margin-top:8px;color:var(--muted)}.key-guide{margin:12px 0;padding-left:22px;font-size:14px}.key-guide a{color:var(--accent)}@media(max-width:720px){.key-grid{grid-template-columns:1fr}}
+dialog{width:min(700px,calc(100% - 24px));max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:16px;color:var(--ink);padding:24px}dialog::backdrop{background:rgba(25,35,65,.4)}dialog p{white-space:pre-wrap;overflow-wrap:anywhere}.journal-row{border-top:1px solid var(--line);padding:10px 0}.journal-row p{margin:4px 0;overflow-wrap:anywhere}
+.instagram-seeds{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:9px}.instagram-seeds summary{cursor:pointer;font-weight:650}.instagram-seeds textarea{min-height:72px}
+.profile-panel{margin-bottom:20px}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.profile-field{display:block;font-weight:650}.profile-field input,.profile-field textarea{font-weight:400}.profile-field.wide{grid-column:1/-1}.recommendations{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.recommendation{padding:10px 0;border-bottom:1px solid var(--line)}.crm-box{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fafbfe}.crm-box label{display:block;margin:6px 0;font-weight:600}.crm-box select,.crm-box input{width:100%;margin-top:4px;padding:8px;border:1px solid #aeb8ce;border-radius:7px;font:inherit}.crm-box textarea{min-height:58px}.crm-box .hint{min-height:1.4em}
+.ig-search{margin:12px 0;padding:12px;border-left:4px solid #9a5bd4;background:#f8f3fc;border-radius:8px}.ig-search .actions{justify-content:flex-start;margin-top:8px}.ig-search input{width:min(100%,420px);padding:9px 10px;border:1px solid #c9b8d8;border-radius:8px;font:inherit}
+#journal-status{padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:8px;background:#f7f8fb}
+#journal-status[data-state="running"]{border-left-color:#24804d;background:#eef8f1;color:#175d35}
+#journal-status[data-state="paused"],#journal-status[data-state="problem"]{border-left-color:#bd6a16;background:#fff7eb;color:#75430f}
+#journal-status[data-state="done"]{border-left-color:var(--accent);background:var(--tint)}
+#send-status[data-state="problem"]{padding:10px 12px;border-left:4px solid #bd6a16;background:#fff7eb;color:#75430f}
+.journal-row[data-state="Ошибка"],.journal-row[data-state="Не подтверждено"]{border-left:3px solid #bd6a16;padding-left:10px}
+.journal-row[data-state="Отправлено"]{border-left:3px solid #24804d;padding-left:10px}
+.journal-row[data-state="Отправлено"]{border-left:3px solid #24804d;padding-left:10px}
+@media(max-width:720px){main{margin-top:18px}.layout,header,.profile-grid{grid-template-columns:1fr}.profile-field.wide{grid-column:auto}.mode{justify-self:start}.panel{padding:16px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>Первый вопрос</h1><p>Поиск экспертов и первые касания в Telegram и Instagram.</p></div><span class="mode">Публичный поиск</span></header>
+<details class="panel settings" id="settings">
+<summary>Ключи и подключения</summary>
+<p class="hint">Ключи сохраняются на этом Mac. Проверка выполняет один запрос к выбранному сервису и расходует его квоту.</p>
+<div class="key-grid">
+<section>
+<h2>Яндекс Поиск (необязательно)</h2>
+<p class="hint">Ключ можно сохранить и проверить отдельно. Автоматический поиск приложения его не использует.</p>
+<ol class="key-guide">
+<li>Войди в <a href="https://aistudio.yandex.cloud/" target="_blank" rel="noopener noreferrer">Yandex AI Studio</a> с Яндекс ID. Создай организацию и облако, если их ещё нет.</li>
+<li>Привяжи платёжный аккаунт. Затем нажми «Создать API-ключ» и скопируй секретный ключ.</li>
+<li>Скопируй ID каталога, в котором создан ключ, из <a href="https://console.yandex.cloud/" target="_blank" rel="noopener noreferrer">консоли Yandex Cloud</a>. Обычно каталог называется default.</li>
+</ol>
+<p class="hint"><a href="https://aistudio.yandex.ru/ru/docs/search-api/quickstart/" target="_blank" rel="noopener noreferrer">Официальная инструкция подключения</a></p>
+<label for="yandex-key">Секретный API-ключ Яндекса</label>
+<input class="key-input" id="yandex-key" type="password" autocomplete="off" spellcheck="false" placeholder="Вставь секретный ключ">
+<label for="yandex-folder">ID каталога</label>
+<input class="key-input" id="yandex-folder" type="text" autocomplete="off" spellcheck="false" placeholder="ID каталога из консоли">
+<div class="actions"><button type="button" data-service="yandex" data-action="save">Сохранить</button><button type="button" data-service="yandex" data-action="check">Проверить подключение</button><button type="button" data-service="yandex" data-action="remove">Удалить ключ</button></div>
+<p class="key-status" id="yandex-status" role="status">Загружаем настройки…</p>
+</section>
+<section>
+<h2>YouTube</h2>
+<p class="hint">Поиск каналов и проверка первых публичных видео.</p>
+<ol class="key-guide">
+<li>Открой <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> и создай проект.</li>
+<li>В выбранном проекте включи <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener noreferrer">YouTube Data API v3</a>.</li>
+<li>Открой <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Credentials</a>, выбери Create credentials → API key. В API restrictions выбери YouTube Data API v3.</li>
+</ol>
+<label for="youtube-key">Ключ YouTube Data API</label>
+<input class="key-input" id="youtube-key" type="password" autocomplete="off" spellcheck="false" placeholder="Вставь ключ">
+<div class="actions"><button type="button" data-service="youtube" data-action="save">Сохранить</button><button type="button" data-service="youtube" data-action="check">Проверить подключение</button><button type="button" data-service="youtube" data-action="remove">Удалить ключ</button></div>
+<p class="key-status" id="youtube-status" role="status">Загружаем настройки…</p>
+</section>
+<section>
+<h2>Поиск внутри Instagram</h2>
+<p class="hint">Приложение будет искать авторов публичных публикаций по твоим нишам через Instagram Graph API. Нужны Instagram Professional и Facebook-страница, токен Meta с разрешениями и одобрение Meta для Instagram Public Content Access.</p>
+<ol class="key-guide">
+<li>В <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">Meta for Developers</a> создай приложение и подключи Instagram Graph API.</li>
+<li>Переключи Instagram на профессиональный аккаунт (Creator или Business) и свяжи его с Facebook-страницей.</li>
+<li>В настройках приложения Meta запроси доступ Instagram Public Content Access и создай пользовательский токен с разрешениями, которые требует проверка Meta.</li>
+<li>Возьми ID подключённого Instagram Professional аккаунта из Graph API Explorer. Подробности — в <a href="https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-hashtag-search/" target="_blank" rel="noopener noreferrer">документации поиска по хэштегам</a>.</li>
+</ol>
+<label for="instagram-key">Токен доступа Meta</label><input class="key-input" id="instagram-key" type="password" autocomplete="off" spellcheck="false" placeholder="Вставь токен доступа">
+<label for="instagram-user-id">ID Instagram Professional аккаунта</label><input class="key-input" id="instagram-user-id" inputmode="numeric" autocomplete="off" placeholder="Числовой ID аккаунта">
+<div class="actions"><button type="button" data-service="instagram" data-action="save">Сохранить</button><button type="button" data-service="instagram" data-action="check">Проверить подключение</button><button type="button" data-service="instagram" data-action="remove">Удалить подключение</button></div>
+<p class="key-status" id="instagram-status" role="status">Загружаем настройки…</p>
+<p class="hint">Meta ограничивает поиск 30 уникальными хэштегами за 7 дней. Приложение расходует не больше 25 новых хэштегов в неделю и использует оставшиеся источники как резерв.</p>
+</section></div>
+<p class="hint">Публичные публикации дадут имена авторов; затем приложение проверит открытый профиль и число подписчиков. Личные аккаунты и закрытые данные недоступны.</p>
+</details>
+<details class="panel settings" id="telegram-settings">
+<summary>Telegram — отправка от моего аккаунта</summary>
+<label for="tg-mode">Способ подключения</label><select id="tg-mode"><option value="web">Telegram Web — без API-ключей</option><option value="api">Telegram API</option></select>
+<section id="web-settings"><h2>Подключение через расширение</h2><p class="hint">В Chrome открой chrome://extensions, включи режим разработчика и загрузи распакованное расширение из папки «telegram-extension» рядом с приложением. Затем обнови эту страницу и Telegram Web (адрес может быть /a/ или /k/).</p><button id="web-pair" type="button">Подключить расширение</button><button id="web-check" type="button">Проверить связь</button><button id="web-test" type="button">Подготовить тест в Избранное</button><p id="web-status" role="status">Расширение управляет только выбранной вкладкой Telegram Web. После подключения нажми в ней «Подключить эту вкладку». Оставь браузер и приложение открытыми.</p><p class="hint">Расширение открывает выбранный чат и вставляет черновик. Проверь текст и нажми «Отправить» в Telegram сам; затем отметь результат в карточке. Следующий черновик готовится после твоей команды.</p></section>
+<div id="api-settings" hidden>
+<p class="hint">Приложение использует Telegram API. Данные подключения и сессия сохраняются на этом Mac. Сессия даёт доступ к аккаунту.</p>
+<div class="key-grid">
+<section>
+<h2>Данные приложения</h2>
+<p class="hint">Получи api_id и api_hash в <a href="https://my.telegram.org/apps" target="_blank" rel="noopener noreferrer">API development tools</a>. Тип приложения — Desktop.</p>
+<label for="tg-api-id">api_id</label><input id="tg-api-id" class="key-input" inputmode="numeric" autocomplete="off">
+<label for="tg-api-hash">api_hash</label><input id="tg-api-hash" class="key-input" type="password" autocomplete="off" placeholder="Вставь api_hash">
+<label for="tg-phone">Номер Telegram</label><input id="tg-phone" class="key-input" type="tel" placeholder="+7…" autocomplete="off">
+<button type="button" data-tg-action="config">Сохранить данные Telegram</button>
+</section>
+<section>
+<h2>Подключение аккаунта</h2>
+<div class="actions"><button type="button" data-tg-action="code">Получить код входа</button><button type="button" data-tg-action="check">Проверить Telegram</button><button type="button" data-tg-action="disconnect">Отключить Telegram</button></div>
+<form id="tg-code-form" hidden>
+<label for="tg-code">Код входа</label><input id="tg-code" class="key-input" inputmode="numeric" autocomplete="one-time-code">
+<button type="submit">Войти в Telegram</button>
+</form>
+<form id="tg-password-form" hidden>
+<label for="tg-password">Пароль двухэтапной проверки</label><input id="tg-password" class="key-input" type="password" autocomplete="off">
+<button type="submit">Подтвердить пароль</button>
+</form>
+<p id="tg-status" class="key-status" role="status">Telegram ещё не подключён.</p>
+<p id="tg-identity" class="hint"></p>
+</section>
+</div>
+</div>
+</details>
+<section class="panel profile-panel" aria-labelledby="profile-heading"><div class="heading"><div><h2 id="profile-heading">Мой профиль услуги</h2><p class="hint">От него приложение подготовит площадки и поисковые запросы. Профиль хранится локально на этом Mac.</p></div><button id="profile-save" type="button">Сохранить профиль</button></div>
+<div class="profile-grid">
+<label class="profile-field">Чем занимаюсь<input id="profile-profession" maxlength="3000"></label>
+<label class="profile-field">Что предлагаю<input id="profile-service" maxlength="3000"></label>
+<label class="profile-field wide">Кому помогаю<textarea id="profile-target" rows="2" maxlength="3000"></textarea></label>
+<label class="profile-field wide">Какой результат помогаю получить<textarea id="profile-outcome" rows="2" maxlength="3000"></textarea></label>
+<label class="profile-field">Опыт и подтверждения<textarea id="profile-proof" rows="2" maxlength="3000"></textarea></label>
+<label class="profile-field">Регион и язык<input id="profile-region" maxlength="3000"></label>
+<label class="profile-field wide">Приоритетные ниши, по одной на строку<textarea id="profile-niches" rows="4" maxlength="6000"></textarea></label>
+<label class="profile-field wide">Публичные признаки подходящего клиента<textarea id="profile-signals" rows="2" maxlength="3000"></textarea></label>
+<label class="profile-field wide">Исключения и ограничения<textarea id="profile-exclusions" rows="2" maxlength="3000"></textarea></label></div>
+<p id="profile-status" class="hint" role="status">Загружаем профиль…</p>
+<div id="profile-clarifications" class="notice" role="status"></div>
+<div class="recommendations"><h2>Подбор площадок</h2><p class="hint">Рекомендации объясняют, где искать подходящих специалистов. Отметь площадки, которые включить в поиск.</p><div id="platform-recommendations"></div><button id="apply-platforms" type="button">Применить выбранные площадки</button><button id="make-profile-queries" type="button">Подготовить поисковые запросы из профиля</button><p id="profile-query-status" class="hint" role="status"></p><div id="crm-insights" class="recommendations" aria-live="polite"></div></div></section>
+<div class="layout">
+<section class="panel"><h2>Настройки поиска</h2>
+<form id="search">
+<label for="queries">Ниши для поиска</label>
+<textarea id="queries" rows="20" required>риелтор
+агент по недвижимости
+ипотечный брокер
+аренда недвижимости
+управление недвижимостью
+юрист
+адвокат
+юрист по недвижимости
+семейный юрист
+юрист для бизнеса
+банкротство физических лиц
+веб-дизайнер
+разработка сайтов
+дизайнер сайтов на Tilda
+UX UI дизайнер
+графический дизайнер
+бренд-дизайнер
+дизайнер инфографики
+дизайнер интерьера
+монтаж видео
+монтажер reels
+видеограф
+видеомонтажер
+фотограф
+ремонт квартир
+ремонт под ключ
+строительная бригада
+сантехник
+электрик
+психолог
+коуч
+бизнес-консультант
+репетитор
+преподаватель английского
+тренер по фитнесу
+нутрициолог
+косметолог
+мастер маникюра
+парикмахер
+визажист
+стилист
+SMM-специалист
+таргетолог
+копирайтер
+бухгалтер
+юрист-консультант</textarea>
+<p class="hint">Одна ниша на строку — можно указать до 50. Парсер проверяет ниши по очереди и останавливается после 50 подходящих профилей или завершения всех раундов. Также можно вставить ссылку на Telegram-канал, Instagram-пост или публикацию Threads.</p>
+<section class="ig-search" aria-labelledby="ig-search-heading"><h3 id="ig-search-heading">Поиск прямо в Instagram</h3>
+<p class="hint">Введи нишу или хэштег. Откроется поиск Instagram в новой вкладке; выбери подходящие публичные профили и вставь их имена ниже для проверки.</p>
+<label for="ig-search-term">Ниша или хэштег</label><div class="actions"><input id="ig-search-term" type="search" placeholder="например, риелтор или #риелтормосква"><button id="open-ig-search" type="button">Открыть поиск Instagram</button></div>
+<button id="ig-query-batch" type="button">Подготовить поиск по всем нишам</button><div id="ig-query-links" class="links"></div>
+<p id="ig-search-status" class="hint" role="status">Поиск и выбор профилей выполняются в Instagram вручную.</p></section>
+<details class="instagram-seeds" open><summary>Проверить найденные вручную профили Instagram</summary>
+<label for="instagram-profiles">Публичные профили или @имена, по одному на строку</label>
+<textarea id="instagram-profiles" rows="3" placeholder="@username&#10;https://www.instagram.com/username/"></textarea>
+<p class="hint">Можно вручную скопировать профили из списка подписчиков или подписок и вставить сюда. Приложение проверит публичные данные. Если Instagram скрыл их, профиль останется в очереди ручной проверки. Meta API не раскрывает полный список подписчиков автоматически.</p>
+</details>
+<label><input id="keyless-search" type="checkbox" checked> Искать без API-ключей</label><p class="hint">Используются публичная поисковая выдача и каталоги Telegram. Яндекс не вызывается автоматическим поиском. Уже выданные контакты исключаются; каталоги читаются дальше с сохранённой позиции.</p>
+<fieldset id="sources"><legend>Где искать</legend><div class="choices">
+<label><input type="checkbox" value="Threads" checked> Threads</label>
+<label><input type="checkbox" value="YouTube" checked> YouTube</label>
+<label><input type="checkbox" value="Instagram" checked> Instagram</label>
+<label><input type="checkbox" value="Telegram" checked> Telegram</label>
+</div></fieldset>
+<fieldset id="channels"><legend>Где писать</legend><div class="choices">
+<label><input type="checkbox" value="Telegram" checked> Telegram</label>
+<label><input type="checkbox" value="Instagram" checked> Instagram</label>
+</div></fieldset>
+<fieldset><label for="days">Первое видео на YouTube за последние</label><br><input id="days" type="number" min="1" max="365" value="90" required> дней</fieldset>
+<button class="primary" type="submit">Делать вопросы</button><button type="button" id="pool-fill">Пополнить запас</button>
+<p class="notice hint">Instagram — до 30 000 подписчиков, Telegram — до 5 000. Threads — без ограничения.</p>
+</form></section>
+<section class="panel"><div class="heading"><h2>Очередь вопросов</h2></div>
+<ol class="steps" aria-label="Этапы"><li>1. Поиск</li><li>2. Отбор</li><li>3. Вопросы</li><li>4. Отчёт</li></ol>
+<p id="status" role="status">Нажми «Делать вопросы», чтобы запустить поиск.</p>
+<div id="send-controls" class="actions"><button id="review-send" type="button">Подготовить выбранные вопросы</button><span class="hint">Приложение откроет один чат и вставит черновик. Проверь его и отправь вручную; затем отметь этап CRM. Для Instagram черновик также вставляется только в открытый тобой Direct.</span></div>
+<p id="send-status" class="hint" role="status"></p>
+<div id="sources-report"></div><div id="queue"></div>
+<section class="panel"><h2>Запас экспертов и очередь проверки</h2><p id="pool-status">Загрузка базы…</p><div class="actions"><button type="button" id="pool-refresh">Обновить базу</button><button type="button" id="pool-verify">Проверить очередь автоматически</button><button type="button" id="pool-take">Выдать до 50 проверенных</button><button type="button" id="ig-auto-start">Запустить запросы в Instagram</button><button type="button" id="ig-auto-stop">Остановить поиск Instagram</button></div>
+<details class="instagram-seeds"><summary>Искать похожих авторов по профилям-ориентирам</summary>
+<p class="hint">Добавь публичные профили, которые подходят по услугам и размеру аудитории. Укажи нишу после вертикальной черты, например: https://www.instagram.com/anna.realtor/ | риелтор. Открой ориентир в Instagram и посмотри предложенные похожие аккаунты вручную; ссылки можно использовать как новые ориентиры. Приложение расширит указанные ниши поисковыми формулировками. Списки подписчиков автоматически не собираются.</p>
+<label for="ig-seed-profiles">Профили-ориентиры (по одному на строку)</label><textarea id="ig-seed-profiles" rows="4" placeholder="https://www.instagram.com/anna.realtor/ | риелтор"></textarea>
+<div id="ig-seed-links" class="links"></div>
+<label for="ig-query-expansion">Дополнительных запросов на нишу</label><select id="ig-query-expansion"><option value="10">10 запросов</option><option value="12" selected>12 запросов</option><option value="15">15 запросов</option></select>
+<p class="hint">Очередь строится из ниш в поле выше и ниш ориентиров. Каждая ниша добавляется как отдельный базовый запрос плюс выбранные дополнительные формулировки; при 50 нишах и 15 дополнительных получится до 800 поисковых шагов. Instagram может ограничить поиск, поэтому очередь можно остановить в любой момент.</p></details>
+<p class="hint">Для поиска через Instagram обнови расширение в chrome://extensions, обнови вкладку Instagram и нажми там «Подключить эту вкладку». Оставь её видимой. Все найденные ссылки сначала попадают в очередь проверки.</p><div id="pool-telegram-contacts"></div><div id="pool-jobs"></div><div id="pool-candidates"></div></section>
+<section id="report" hidden><div class="heading"><h2>Отчёт</h2><button id="download">Скачать отчёт</button></div><p id="totals"></p><p class="hint">В отчёт попадают только профили с найденным контактом Telegram или Instagram. Вопрос для Instagram можно скопировать и отправить вручную.</p></section>
+</section>
+</div>
+<section class="panel" id="telegram-journal" style="margin-top:20px">
+<div class="heading"><h2>Журнал черновиков Telegram</h2><div class="actions"><button id="pause-queue" type="button">Остановить очередь</button><button id="resume-queue" type="button">Подготовить следующий</button><button id="export-journal" type="button">Скачать журнал</button></div></div>
+<p class="hint">Приложение открывает по одному чату и вставляет черновик. Отправляй его вручную, если одобряешь, и отмечай результат в CRM. Здесь видно состояние подготовки и причины ошибок.</p>
+<p id="journal-status" class="hint" role="status"></p><div id="journal-items"></div>
+</section>
+<dialog id="send-dialog">
+<h2>Первые сообщения в Telegram</h2><p id="send-account" class="hint"></p>
+<div id="send-preview"></div>
+<div class="actions"><button id="confirm-send" type="button">Открыть чат и вставить черновик</button><button id="cancel-send" type="button">Отмена</button></div>
+</dialog>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const read = id => [...$(id).querySelectorAll('input:checked')].map(input => input.value);
+const launchParams = new URLSearchParams(location.search);
+$('ig-query-batch').addEventListener('click',()=>{
+  const container=$('ig-query-links'); container.replaceChildren();
+  const queries=[...new Set($('queries').value.split('\n').map(q=>q.trim()).filter(q=>q && !/^https?:/i.test(q)))].slice(0,50);
+  for(const query of queries) {
+    container.append(makeLink(query,'https://www.instagram.com/explore/search/keyword/?q='+encodeURIComponent(query)));
+  }
+  $('ig-search-status').textContent='Подготовлено ссылок: '+queries.length+'. Выбери профили в Instagram и вставь их ниже. Внешний поиск запускается кнопкой «Делать вопросы».';
+});
+const igSearchTerm = $('ig-search-term');
+$('open-ig-search').addEventListener('click', () => {
+  const term = igSearchTerm.value.trim();
+  if (!term) {
+    $('ig-search-status').textContent = 'Введи нишу или хэштег для поиска.';
+    igSearchTerm.focus();
+    return;
+  }
+  const target = /^#[\p{L}\p{N}_]+$/u.test(term)
+    ? 'https://www.instagram.com/explore/tags/' + encodeURIComponent(term.slice(1)) + '/'
+    : 'https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(term);
+  window.open(target, '_blank', 'noopener,noreferrer');
+  $('ig-search-status').textContent = 'Поиск Instagram открыт. После выбора скопируй username профиля и вставь его в поле ниже.';
+});
+if (location.protocol !== 'file:' && launchParams.has('queries')) {
+  $('queries').value = launchParams.get('queries');
+  $('instagram-profiles').value = launchParams.get('instagramProfiles') || '';
+  $('days').value = launchParams.get('days') || '90';
+  for (const id of ['sources','channels']) {
+    const values = new Set(launchParams.getAll(id === 'sources' ? 'source' : 'channel'));
+    for (const input of $(id).querySelectorAll('input')) input.checked = values.has(input.value);
+  }
+  history.replaceState(null,'',location.pathname);
+}
+let batch = null;
+let settingsToken;
+let profileData={};
+let crmData={};
+let telegramState = {jobs:[]};
+let telegramBusy = false;
+let searching = false;
+let previewItems = [];
+let lastJournalSignature = '';
+const instagramDraftRequests = new Map();
+window.addEventListener('message',event=>{
+  if(event.source!==window||event.origin!==location.origin||event.data?.type!=='FIRST_QUESTION_IG_DRAFT_RESULT')return;
+  const resolve=instagramDraftRequests.get(event.data.requestId);if(!resolve)return;
+  instagramDraftRequests.delete(event.data.requestId);resolve(event.data);
+});
+function telegramUsernameFromContact(item) {
+  return String(item.contact || '').match(/^https:\/\/t\.me\/([a-z][a-z0-9_]{4,31})\/?$/i)?.[1]?.toLowerCase() || '';
+}
+function excludePreviouslyContacted(items) {
+  const attempted = new Set((telegramState.jobs || []).map(job => String(job.username || '').toLowerCase()));
+  for (const item of items) if (attempted.has(telegramUsernameFromContact(item))) item.selected = false;
+  return items;
+}
+async function loadSettings() {
+  if (location.protocol === 'file:') {
+    for (const service of ['yandex','youtube','instagram']) $(service+'-status').textContent =
+      'Запусти «Открыть приложение.command», чтобы сохранить и проверить ключ.';
+    return;
+  }
+  try {
+    const response = await fetch('/api/settings');
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    settingsToken = data.token;
+    const [profileResponse,crmResponse]=await Promise.all([fetch('/api/profile',{headers:{'X-Settings-Token':settingsToken}}),fetch('/api/crm',{headers:{'X-Settings-Token':settingsToken}})]);
+    if(profileResponse.ok){profileData=await profileResponse.json();fillProfile(profileData);}
+    if(crmResponse.ok){crmData=await crmResponse.json();updateCrmInsights();if(batch)render();}
+    await loadTelegram(true);
+    $('yandex-folder').value = data.configured.folderId || '';
+    $('instagram-user-id').value = data.configured.instagramUserId || '';
+    for (const service of ['yandex','youtube','instagram']) $(service+'-status').textContent =
+      data.configured[service] ? 'Ключ сохранён. Можно проверить подключение.' : 'Ключ ещё не добавлен.';
+  } catch {
+    for (const service of ['yandex','youtube']) $(service+'-status').textContent = 'Настройки недоступны. Обнови страницу.';
+  }
+}
+document.querySelectorAll('[data-service]').forEach(button => button.addEventListener('click',async () => {
+  const {service,action} = button.dataset;
+  const output = $(service+'-status');
+  if (!settingsToken) {
+    output.textContent = 'Запусти приложение через «Открыть приложение.command» и обнови страницу.';
+    return;
+  }
+  const input = $(service+'-key');
+  const key = input.value.trim();
+  const folderId = service === 'yandex' ? $('yandex-folder').value.trim() : undefined;
+  const instagramUserId = service === 'instagram' ? $('instagram-user-id').value.trim() : undefined;
+  if (action === 'save' && !key) { output.textContent = 'Вставь ключ для сохранения.'; return; }
+  if (service === 'yandex' && action !== 'remove' && !folderId) {
+    output.textContent = 'Вставь ID каталога Яндекса.';
+    return;
+  }
+  if (service === 'instagram' && action !== 'remove' && !/^\d{1,30}$/.test(instagramUserId || '')) {
+    output.textContent = 'Вставь числовой ID Instagram Professional аккаунта.';
+    return;
+  }
+  const buttons = [...document.querySelectorAll('[data-service="'+service+'"]')];
+  buttons.forEach(item => { item.disabled = true; });
+  output.textContent = action === 'check' ? 'Проверяем подключение…' : 'Сохраняем настройки…';
+  try {
+    const response = await fetch('/api/settings',{method:'POST',
+      headers:{'Content-Type':'application/json','X-Settings-Token':settingsToken},
+      body:JSON.stringify({service,action,key:action === 'remove' ? '' : key,folderId:action === 'remove' ? undefined : folderId,instagramUserId:action === 'remove' ? undefined : instagramUserId})});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    if (action === 'check') output.textContent = data.message;
+    else {
+      input.value = '';
+      if (service === 'yandex' && action === 'remove') $('yandex-folder').value = '';
+      if (service === 'instagram' && action === 'remove') $('instagram-user-id').value = '';
+      output.textContent = action === 'remove' ? 'Ключ удалён.' : 'Ключ сохранён. Можно проверить подключение.';
+    }
+  } catch (error) { output.textContent = error.message || 'Не удалось выполнить запрос.'; }
+  finally { buttons.forEach(item => { item.disabled = false; }); }
+}));
+const settingsLoaded = loadSettings();
+
+const profileFields=['profession','service','target','outcome','proof','region','signals','exclusions'];
+function fillProfile(data){for(const key of profileFields)$('profile-'+key).value=data[key]||'';$('profile-niches').value=(data.niches||[]).join('\n');renderRecommendations();renderClarifications();}
+function collectProfile(){return {...Object.fromEntries(profileFields.map(key=>[key,$('profile-'+key).value.trim()])),niches:[...new Set($('profile-niches').value.split('\n').map(x=>x.trim()).filter(Boolean))]};}
+function renderClarifications(){const box=$('profile-clarifications');if(!box)return;box.replaceChildren();const profile=collectProfile();const prompts={profession:'Чем именно ты занимаешься и как себя представляешь?',service:'Что конкретно входит в твою услугу, а что пока не обещаешь?',target:'Кому ты хочешь помогать и у кого уже есть такая задача?',outcome:'Какой результат ты помогаешь получить без обещания гарантированных охватов или продаж?',proof:'Какие реальные работы, примеры или опыт можно показать?',region:'В каком регионе и на каком языке искать?',niches:'Добавь одну или несколько ниш для поиска.',signals:'По каким публичным признакам понять, что специалист подходит?',exclusions:'Есть ли ниши или типы профилей, которые исключить?'};const missing=Object.entries(prompts).filter(([key])=>key==='niches'?!profile.niches.length:!profile[key]);if(!missing.length)return;const title=document.createElement('strong');title.textContent='Уточни профиль перед поиском:';const list=document.createElement('ul');for(const [,question] of missing){const li=document.createElement('li');li.textContent=question;list.append(li);}box.append(title,list);}
+function renderRecommendations(){
+ const box=$('platform-recommendations');if(!box)return;box.replaceChildren();
+ const nicheText=($('profile-niches').value+' '+$('profile-target').value+' '+$('profile-service').value).toLowerCase();
+ const visual=/дизайн|интерьер|ремонт|монтаж|видео|риелт|недвиж|фото|визуал|бренд|инфограф/.test(nicheText);
+ const recs=[
+  ['Instagram','Публичные профили и проекты удобно оценивать визуально; можно опереться на конкретную работу автора.'],
+  ['Threads','Подходит для поиска специалистов по темам и публичных обсуждений их профессиональных задач.'],
+  ['Telegram','Каналы часто показывают услугу, примеры работ и профессиональную манеру автора.'],
+  ['YouTube','Видео и разборы помогают увидеть, как эксперт объясняет тему; проверь свежесть и регулярность публикаций.']
+ ];
+ for(const [name,reason] of recs){const label=document.createElement('label');label.className='recommendation';const input=document.createElement('input');input.type='checkbox';input.value=name;input.checked=name==='Instagram'||name==='Telegram'||(visual&&name==='Threads');label.append(input,' ',name);const p=document.createElement('p');p.className='hint';p.textContent=reason;label.append(p);box.append(label);}
+}
+$('profile-niches').addEventListener('input',()=>{renderRecommendations();renderClarifications();});$('profile-target').addEventListener('input',()=>{renderRecommendations();renderClarifications();});$('profile-service').addEventListener('input',()=>{renderRecommendations();renderClarifications();});for(const key of profileFields){$('profile-'+key).addEventListener('input',renderClarifications);}
+$('profile-save').addEventListener('click',async()=>{
+ if(!settingsToken){$('profile-status').textContent='Запусти приложение через «Открыть приложение.command» и обнови страницу.';return;}
+ const button=$('profile-save');button.disabled=true;$('profile-status').textContent='Сохраняю профиль…';
+ try{const response=await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json','X-Settings-Token':settingsToken},body:JSON.stringify(collectProfile())});const data=await response.json();if(!response.ok)throw Error(data.error);profileData=data;fillProfile(data);$('profile-status').textContent='Профиль сохранён на этом Mac.';}
+ catch(error){$('profile-status').textContent=error.message||'Не удалось сохранить профиль.';}finally{button.disabled=false;}
+});
+$('apply-platforms').addEventListener('click',()=>{const picked=new Set([...$('platform-recommendations').querySelectorAll('input:checked')].map(i=>i.value));for(const input of $('sources').querySelectorAll('input'))input.checked=picked.has(input.value);$('profile-status').textContent='Площадки поиска обновлены. Проверь выбор в разделе «Настройки поиска».';});
+$('make-profile-queries').addEventListener('click',()=>{
+ const profile=collectProfile();const niches=profile.niches;const region=profile.region.split(/[;,]/)[0].trim();
+ if(!niches.length){$('profile-query-status').textContent='Добавь хотя бы одну нишу.';return;}
+ const generated=[];for(const niche of niches){generated.push(niche+(region?' '+region:''));generated.push(niche+' услуги'+(region?' '+region:''));generated.push(niche+' проект кейс'+(region?' '+region:''));generated.push(niche+' консультация онлайн');}
+ $('queries').value=[...new Set(generated)].slice(0,50).join('\n');$('profile-query-status').textContent='Подготовлено '+Math.min(generated.length,50)+' запросов. Просмотри их в «Настройки поиска» и нажми «Сохранить профиль», если менял данные.';$('queries').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+function stage(index, message) {
+  document.querySelectorAll('.steps li').forEach((step, position) => {
+    step.classList.toggle('active', position === index);
+    if (position === index) step.setAttribute('aria-current','step');
+    else step.removeAttribute('aria-current');
+  });
+  $('status').textContent = message;
+}
+function report() {
+  const ready = batch.items.filter(item => item.state === 'Готов').length;
+  const manualReview = batch.items.filter(item => item.state === 'Проверить подписчиков').length;
+  const skipped = batch.items.filter(item => item.state === 'Пропущен').length;
+  const telegramReady = batch.items.filter(item => item.state === 'Готов' && item.channel === 'Telegram' && item.contact).length;
+  const telegramSelected = batch.items.filter(item => item.state === 'Готов' && item.selected !== false && item.channel === 'Telegram' && item.contact).length;
+  const instagramReady = batch.items.filter(item => item.state === 'Готов' && item.contacts?.Instagram).length;
+  $('totals').textContent = 'Кандидатов: ' + batch.items.length + ' · Готово к отправке: ' + ready +
+    ' · Нужно вручную проверить подписчиков: ' + manualReview + ' · Telegram подтверждено: ' + telegramReady +
+    ' · выбрано для Telegram: ' + telegramSelected + ' · Instagram для ручного сообщения: ' + instagramReady + ' · Пропущено вручную: ' + skipped;
+  $('report').hidden = false;
+}
+function updateCrmInsights(){
+ const records=Object.values(crmData);const box=$('crm-insights');if(!box)return;box.replaceChildren();
+ const heading=document.createElement('h2');heading.textContent='Что показывают результаты общения';box.append(heading);
+ const p=document.createElement('p');p.className='hint';
+ if(!records.length){p.textContent='Пока нет сохранённых этапов. Отмечай результат вручную в карточках кандидатов; приложение будет считать ответы и интерес по площадкам. Автоматически сообщения не отправляются.';box.append(p);return;}
+ const grouped=new Map(),stages=new Map();for(const record of records){const key=record.source||'Площадка не указана';grouped.set(key,(grouped.get(key)||0)+1);stages.set(record.stage,(stages.get(record.stage)||0)+1);}
+ p.textContent='Сохранено контактов: '+records.length+'. По площадкам: '+[...grouped].map(([source,count])=>source+': '+count).join(' · ')+'. Этапы: '+[...stages].map(([stage,count])=>stage+': '+count).join(' · ')+'. Статистика описательная; приложение не меняет рекомендации автоматически.';box.append(p);
+}
+function makeLink(label, href) {
+  const link = document.createElement('a');
+  link.textContent = label;
+  link.href = href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+async function restoreReport(){
+  try {const response=await fetch('/api/last-report');if(!response.ok)throw Error();const data=await response.json();if(!data)return;batch={...data,items:excludePreviouslyContacted(data.items.map(item=>({...item,state:item.reviewRequired?'Проверить подписчиков':'Готов',selected:!item.reviewRequired})))};render();stage(2,'Восстановлен последний отчёт: '+batch.items.length+' кандидатов.');}catch{$('status').textContent='Не удалось восстановить отчёт. Проверь подключение к приложению.';}
+}
+const reportRestored = restoreReport();
+function render() {
+  const expanded = new Set([...$('queue').querySelectorAll('details[open]')].map(row => row.dataset.id));
+  $('queue').replaceChildren();
+  $('sources-report').replaceChildren();
+  if(batch.publicDiscovery){const p=document.createElement('p');p.textContent='Дополнительные источники: публичных страниц '+batch.publicDiscovery.pages+', портфолио проверено '+batch.publicDiscovery.portfolios+', Instagram-ссылок найдено '+batch.publicDiscovery.instagramLinks+'. Ошибок портфолио: '+Object.values(batch.publicDiscovery.failures || {}).reduce((a,b)=>a+b,0)+'.';$('sources-report').append(p);}
+  if(batch.rounds){const summary=document.createElement('p');summary.textContent='Раундов: '+batch.rounds+'. Дублей исключено: '+batch.duplicates+'. '+batch.stopReason;$('sources-report').append(summary);}
+  for (const result of batch.sources) {
+    const line = document.createElement('p');
+    line.className = 'hint';
+    line.textContent = result.source + ' — проверено: ' + result.found + ', отобрано: ' +
+      result.matched + (result.manualReview ? ', ручная проверка аудитории: '+result.manualReview : '') + (result.note ? '. ' + result.note : '');
+    $('sources-report').append(line);
+    if(result.previouslySeen){const skipped=document.createElement('p');skipped.className='hint';skipped.textContent='Уже выдавались ранее, пропущено ссылок: '+result.previouslySeen;$('sources-report').append(skipped);}
+    if(result.failureReasons?.length){const diagnostic=document.createElement('p');diagnostic.className='hint';diagnostic.textContent='Причины ошибок '+result.source+': '+result.failureReasons.map(item=>item.reason+' — '+item.count).join('; ');$('sources-report').append(diagnostic);}
+    for(const [reason,count] of Object.entries(result.rejected || {})){const note=document.createElement('p');note.className='hint';note.textContent=reason+': '+count;$('sources-report').append(note);}
+  }
+  for (const item of batch.items) {
+    const row = document.createElement('details');
+    row.className = 'item';
+    row.dataset.id = item.id;
+    row.open = expanded.has(item.id);
+    const title = document.createElement('summary');
+    title.textContent = item.name + ' · ' + item.niche + ' · ';
+    const state = document.createElement('span');
+    state.className = 'state';
+    state.textContent = item.state;
+    title.append(state);
+    row.append(title);
+    if(item.state === 'Проверить подписчиков'){
+      const manualNote=document.createElement('p');
+      manualNote.className='hint';
+      manualNote.textContent=item.reviewReason || 'Не удалось автоматически проверить число подписчиков. Проверь нишу, услугу и аудиторию профиля.';
+      const confirmAudience=document.createElement('button');
+      confirmAudience.type='button';
+      confirmAudience.textContent='Проверил нишу, услугу и аудиторию до '+(item.channel==='Instagram'?'30 000':'5 000');
+      confirmAudience.addEventListener('click',()=>{
+        item.reviewRequired=false;
+        item.audienceManuallyVerified=true;
+        item.state='Готов';
+        item.selected=false;
+        render();
+      });
+      row.append(manualNote,confirmAudience);
+    }
+    if (item.channel === 'Telegram' && item.contact) {
+      const selection = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = item.selected !== false;
+      checkbox.disabled = item.state !== 'Готов';
+      checkbox.addEventListener('change',() => { item.selected = checkbox.checked; });
+      selection.append(checkbox,' Включить в отправку Telegram');
+      row.append(selection);
+    }
+    const post = document.createElement('p');
+    post.textContent = item.source + ' · ' + item.post;
+    const context = document.createElement('p');
+    context.textContent = item.service + (item.channel ? ' · ' + item.channel : ' · Контакт для личного сообщения не подтверждён');
+    const fitReason=document.createElement('p');fitReason.className='hint';fitReason.textContent='Публичное основание для проверки: '+(item.service||item.post||'профиль из выбранной ниши')+'. Вручную проверь, что услуга актуальна, профиль ведёт специалист и публикация подходит для персональной идеи. По просмотрам потребность не оцениваем.';
+    const evidence = document.createElement('p');
+    if (item.followers !== undefined) evidence.textContent = (item.approximate ? '≈ ' : '') + item.followers + ' подписчиков';
+    else if(item.audienceManuallyVerified) evidence.textContent='Подписчики проверены вручную: не больше '+(item.channel==='Instagram'?'30 000':'5 000');
+    else if(item.reviewRequired) evidence.textContent='Число подписчиков не подтверждено';
+    if (item.oldest) evidence.textContent = 'Первое найденное публичное видео: ' + item.oldest.slice(0,10);
+    const links = document.createElement('div');
+    links.className = 'links';
+    links.append(makeLink('Профиль',item.profile),makeLink('Публикация',item.publication));
+    if(item.discoveryOrigin)links.append(makeLink('Где найдена ссылка',item.discoveryOrigin));
+    if (item.contact && item.contact !== item.profile) links.append(makeLink('Контакт',item.contact));
+    const crmBox=document.createElement('section');crmBox.className='crm-box';
+    const crmTitle=document.createElement('strong');crmTitle.textContent='Этап общения';crmBox.append(crmTitle);
+    const savedCrm=crmData[item.profile]||{};
+    const crmSelect=document.createElement('select');crmSelect.setAttribute('aria-label','Этап общения');
+    for(const value of ['Новый','Вопрос подготовлен','Отправлено','Ответил','Интересуется','Отказался','Вернуться позже']){const option=document.createElement('option');option.value=value;option.textContent=value;crmSelect.append(option);}
+    crmSelect.value=savedCrm.stage||'Новый';
+    const notesLabel=document.createElement('label');notesLabel.textContent='Что выяснили';const notes=document.createElement('textarea');notes.rows=2;notes.maxLength=4000;notes.value=savedCrm.notes||'';notesLabel.append(notes);
+    const nextLabel=document.createElement('label');nextLabel.textContent='Следующий шаг';const next=document.createElement('input');next.maxLength=1000;next.value=savedCrm.nextStep||'';next.placeholder='Например: подготовить идею по публикации';nextLabel.append(next);
+    const crmActions=document.createElement('div');crmActions.className='actions';const crmSave=document.createElement('button');crmSave.type='button';crmSave.textContent='Сохранить этап';const crmStatus=document.createElement('p');crmStatus.className='hint';crmStatus.setAttribute('role','status');crmStatus.textContent=savedCrm.updatedAt?'Сохранено '+new Date(savedCrm.updatedAt).toLocaleString('ru-RU'):'';
+    crmSave.addEventListener('click',async()=>{if(!settingsToken){crmStatus.textContent='Открой приложение через локальный сервер, чтобы сохранять этапы.';return;}crmSave.disabled=true;crmStatus.textContent='Сохраняю…';try{const response=await fetch('/api/crm',{method:'POST',headers:{'Content-Type':'application/json','X-Settings-Token':settingsToken},body:JSON.stringify({profile:item.profile,stage:crmSelect.value,notes:notes.value,nextStep:next.value,source:item.source,niche:item.niche})});const data=await response.json();if(!response.ok)throw Error(data.error);crmData[item.profile]=data;crmStatus.textContent='Сохранено '+new Date(data.updatedAt).toLocaleString('ru-RU');updateCrmInsights();}catch(error){crmStatus.textContent=error.message||'Не удалось сохранить.';}finally{crmSave.disabled=false;}});
+    crmActions.append(crmSave);crmBox.append(crmSelect,notesLabel,nextLabel,crmActions,crmStatus);
+    const label = document.createElement('label');
+    label.textContent = 'Первый вопрос';
+    const editor = document.createElement('textarea');
+    editor.rows = 3;
+    editor.value = item.question;
+    editor.disabled = item.state !== 'Готов';
+    editor.addEventListener('input', () => { item.question = editor.value; });
+    label.append(editor);
+    const buttons = document.createElement('div');
+    buttons.className = 'actions';
+    const skip = document.createElement('button');
+    skip.textContent = item.state === 'Пропущен' ? 'Вернуть в очередь' : 'Пропустить';
+    skip.disabled = !['Готов','Пропущен'].includes(item.state);
+    skip.addEventListener('click', () => {
+      item.state = item.state === 'Пропущен' ? 'Готов' : 'Пропущен';
+      state.textContent = item.state;
+      skip.textContent = item.state === 'Пропущен' ? 'Вернуть в очередь' : 'Пропустить';
+      editor.disabled = item.state !== 'Готов';
+      report();
+    });
+    buttons.append(skip);
+    if (item.channel === 'Instagram' && !item.contacts?.Telegram) {
+      const prepare = document.createElement('button');
+      prepare.type = 'button';
+      prepare.textContent = 'Подготовить вопрос в Instagram Direct';
+      const draftStatus = document.createElement('p');draftStatus.className='hint';draftStatus.setAttribute('role','status');
+      prepare.addEventListener('click', async () => {
+        const profile=String(item.profile||'');
+        if(!/^https:\/\/www\.instagram\.com\/[\w.]{1,30}\/?$/i.test(profile)){draftStatus.textContent='У этого кандидата нет проверенной ссылки Instagram.';return;}
+        window.open(profile,'_blank','noopener,noreferrer');
+        const requestId=crypto.randomUUID();
+        draftStatus.textContent='Передаю черновик расширению…';
+        const result=await new Promise(resolve=>{
+          const timer=setTimeout(()=>{instagramDraftRequests.delete(requestId);resolve({error:'Расширение не ответило. Проверь, что оно подключено в приложении.'});},6000);
+          instagramDraftRequests.set(requestId,value=>{clearTimeout(timer);resolve(value);});
+          window.postMessage({type:'FIRST_QUESTION_IG_DRAFT',requestId,profile,question:item.question},location.origin);
+        });
+        draftStatus.textContent=result.ok
+          ? 'Профиль открыт, черновик передан расширению. Нажми в Instagram «Сообщение», затем «Вставить вопрос в Direct». Проверь текст и отправь вручную.'
+          : result.error||'Не удалось подготовить вопрос.';
+      });
+      buttons.append(prepare);row.append(draftStatus);
+    }
+    row.append(post, context, fitReason, evidence, links, crmBox, label, buttons);
+    $('queue').append(row);
+  }
+  report();
+}
+$('search').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (location.protocol === 'file:') {
+    const params = new URLSearchParams({queries:$('queries').value,instagramProfiles:$('instagram-profiles').value,days:$('days').value});
+    read('sources').forEach(value => params.append('source',value));
+    read('channels').forEach(value => params.append('channel',value));
+    $('status').textContent = 'Открываю локальное приложение…';
+    location.href = 'http://127.0.0.1:4173/?'+params;
+    return;
+  }
+  const sources = read('sources');
+  const channels = read('channels');
+  const queries = $('queries').value.split('\n').map(value => value.trim()).filter(Boolean);
+  const instagramProfiles = $('instagram-profiles').value.split('\n').map(value => value.trim()).filter(Boolean);
+  if (instagramProfiles.length && !sources.includes('Instagram')) sources.push('Instagram');
+  if (telegramState.running) {
+    $('status').textContent = 'Сначала дождись завершения рассылки или останови её. Так текущие результаты останутся привязаны к очереди.';
+    return;
+  }
+  if (instagramProfiles.length > 50) {
+    $('status').textContent = 'Для ручной проверки вставь не больше 50 профилей Instagram за один запуск.';
+    return;
+  }
+  if (!queries.length || !sources.length || !channels.length) {
+    $('status').textContent = 'Добавь запрос и выбери площадку поиска и канал общения.';
+    return;
+  }
+  if (queries.length > 50) {
+    $('status').textContent = 'За один запуск можно искать максимум по 50 нишам.';
+    return;
+  }
+  const button = $('search').querySelector('[type=submit]');
+  searching = true;
+  button.disabled = true;
+  stage(0,'Ищем до 50 экспертов: до четырёх раундов с разными запросами. Это может занять несколько минут…');
+  const reserve=$('search').dataset.reserve==='1';delete $('search').dataset.reserve;
+  const params = new URLSearchParams({reserve:reserve?'1':'0',days:$('days').value,keyless:$('keyless-search').checked?'1':'0'});
+  queries.forEach(query => params.append('q',query));
+  instagramProfiles.forEach(profile => params.append('ig',profile));
+  sources.forEach(source => params.append('source',source));
+  channels.forEach(channel => params.append('channel',channel));
+  try {
+    const response = await fetch('/api/search?' + params);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    if(data.reserve){await loadPool();stage(2,'Запас пополнен. Проверенных: '+data.pool.verified+', ожидают проверки: '+data.pool.pending+'. Последняя выданная подборка сохранена.');return;}
+    batch = {...data,items:excludePreviouslyContacted(data.items.map(item => ({...item,state:item.reviewRequired?'Проверить подписчиков':'Готов',selected:!item.reviewRequired})))};
+    stage(batch.items.length ? 2 : 3,batch.items.length ?
+      'Найдено '+batch.items.length+' кандидатов: '+(data.verified ?? data.items.filter(item=>!item.reviewRequired).length)+' подтверждены, '+(data.manualReview ?? data.items.filter(item=>item.reviewRequired).length)+' требуют ручной проверки аудитории.' :
+      'В этой выборке нет подтверждённых профилей.');
+    render();loadPool().catch(()=>{});
+  } catch (error) {
+    stage(0,error.message || 'Поиск недоступен.');
+  } finally { searching = false; button.disabled = telegramState.running; }
+});
+async function loadTelegram(initial = false) {
+  if (location.protocol === 'file:') return;
+  const response = await fetch('/api/telegram?mode='+$('tg-mode').value);
+  if (!response.ok) throw new Error('Не удалось получить состояние Telegram.');
+  const data = await response.json();
+  if (initial) {
+    $('tg-api-id').value = data.apiId || '';
+    $('tg-phone').value = data.phone || '';
+  }
+  updateTelegram(data);
+}
+function updateTelegram(data) {
+  telegramState = data;
+  if(data.mode==='web')$('web-status').textContent=(data.connected?'Связь с Telegram Web установлена. ':'')+data.message;
+  if (batch) {
+    let changed = false;
+    const attempted = new Set((data.jobs || []).map(job => String(job.username || '').toLowerCase()));
+    for (const item of batch.items) {
+      if (attempted.has(telegramUsernameFromContact(item)) && item.selected !== false) {
+        item.selected = false;
+        changed = true;
+      }
+      const job = data.jobs.find(job => job.sourceId === item.id);
+      if (job && item.state !== job.state) {
+        item.state = job.state;
+        changed = true;
+      }
+    }
+    if (changed) render();
+  }
+  $('tg-status').textContent = data.message || (data.savedSession ?
+    'Сессия сохранена. Нажми «Проверить Telegram».' : 'Сохрани данные и получи код входа.');
+  $('tg-identity').textContent = data.account ? 'Отправитель — '+data.account.name+
+    (data.account.username ? ' (@'+data.account.username+')' : '') : '';
+  $('tg-code-form').hidden = data.pending !== 'code';
+  $('tg-password-form').hidden = data.pending !== 'password';
+  $('pause-queue').disabled = !data.running;
+  $('resume-queue').disabled = data.running || !data.jobs.some(job => job.state === 'В очереди');
+  $('review-send').disabled = data.running || telegramBusy;
+  $('search').querySelector('[type=submit]').disabled = data.running || searching;
+  const currentIds = new Set((batch?.items || []).map(item => item.id));
+  const activeStates = ['В очереди','Проверяется','Отправляется'];
+  const jobs = data.summary ? data.jobs.filter(j=>{const runId=data.jobs.findLast(x=>x.runId)?.runId;return runId ? j.runId===runId : true;}) : batch ? data.jobs.filter(job => currentIds.has(job.sourceId)) :
+    data.jobs.filter(job => activeStates.includes(job.state) || (data.running && job.state === 'Отправлено'));
+  const sent = jobs.filter(job => job.state === 'Отправлено').length;
+  const remaining = jobs.filter(job => job.state === 'В очереди').length;
+  const draftReady = jobs.filter(job => job.state === 'Черновик подготовлен').length;
+  const inFlight = jobs.find(job => ['Проверяется','Отправляется'].includes(job.state));
+  const problems = jobs.filter(job => ['Ошибка','Не подтверждено'].includes(job.state));
+  const firstProblem = problems.find(job => job.error);
+  const status = $('journal-status');
+  if (!jobs.length) {
+    const connected = data.mode === 'web' ? data.connected : Boolean(data.account);
+    status.textContent = connected
+      ? 'Для текущего списка рассылка не запущена.'+(data.message ? ' Последнее состояние: '+data.message : ' Проверь вопросы и выбери контакты.')
+      : 'Рассылка не запущена: Telegram не подключён. '+(data.message || 'Открой настройки Telegram и проверь связь.');
+    status.dataset.state = connected ? 'idle' : 'problem';
+  } else if (data.waiting) {
+    status.textContent='Ожидаем Telegram Web. '+data.reason+' Осталось: '+remaining+'.';
+    status.dataset.state='paused';
+  } else if (data.running) {
+    status.textContent = 'ГОТОВИМ ЧЕРНОВИК · вручную отправлено '+sent+' из '+jobs.length+' · осталось '+remaining+
+      (inFlight ? ' · сейчас: '+inFlight.name+' (@'+inFlight.username+')' : ' · каждый следующий чат открывается по твоей команде')+
+      (problems.length ? ' · проблемных контактов: '+problems.length+'. Подробности ниже.' : '');
+    status.dataset.state = 'running';
+  } else if (draftReady) {
+    status.textContent = 'ЧЕРНОВИК ГОТОВ · проверь текст и отправь в Telegram вручную, если он подходит. Отметь результат в CRM; затем нажми «Продолжить очередь». Осталось подготовить: '+remaining+'.';
+    status.dataset.state='paused';
+  } else if (remaining) {
+    status.textContent = 'ОЧЕРЕДЬ ЧЕРНОВИКОВ · вручную отправлено '+sent+' из '+jobs.length+' · осталось '+remaining+
+      '. '+(firstProblem ? 'Проблема: '+firstProblem.name+' — '+firstProblem.error : (data.message || 'Нажми «Продолжить очередь», когда будешь готов.'));
+    status.dataset.state = 'paused';
+  } else if (problems.length) {
+    status.textContent = 'ЗАВЕРШЕНО С ПРОБЛЕМАМИ · отправлено '+sent+' из '+jobs.length+
+      '. '+(firstProblem ? 'Проблема: '+firstProblem.name+' — '+firstProblem.error : 'Открой ошибки ниже.');
+    status.dataset.state = 'problem';
+  } else {
+    status.textContent = 'ПОДГОТОВКА ЧЕРНОВИКОВ ЗАВЕРШЕНА · вручную отправлено '+sent+' из '+jobs.length+'.';
+    status.dataset.state = 'done';
+  }
+  if(!data.running && !remaining && jobs.length && data.summary){const s=data.summary;status.textContent+=' Итог: отправлено '+s.sent+'; пропущено '+s.skipped+'; ошибок '+s.failed+'; не подтверждено '+s.uncertain+'.';}
+  const signature = JSON.stringify(data.jobs.map(job => [job.id,job.name,job.username,job.state,job.message,job.sentAt,job.error]));
+  if (signature === lastJournalSignature) return;
+  lastJournalSignature = signature;
+  $('journal-items').replaceChildren();
+  for (const job of data.jobs.slice(-100).reverse()) {
+    const row = document.createElement('div');
+    row.className = 'journal-row';
+    row.dataset.state = job.state;
+    const title = document.createElement('strong');
+    title.textContent = job.name+' (@'+job.username+') — '+job.state;
+    const message = document.createElement('p');
+    message.textContent = job.message;
+    const detail = document.createElement('p');
+    detail.className = 'hint';
+    detail.textContent = [job.sentAt ? 'Отправлено '+new Date(job.sentAt).toLocaleString('ru-RU') : '',
+      job.error || ''].filter(Boolean).join('. ');
+    row.append(title,message,detail);
+    if(data.mode==='web' && job.state==='Ошибка') {
+      const retry=document.createElement('button');retry.type='button';retry.textContent='Повторить после исправления';
+      retry.onclick=()=>runTelegramAction('retry-failed',{id:job.id});row.append(retry);
+    }
+    $('journal-items').append(row);
+  }
+}
+async function telegramAction(action, values = {}) {
+  if (!settingsToken) throw new Error('Запусти приложение и обнови страницу.');
+  if (telegramBusy) throw new Error('Дождись завершения текущего действия.');
+  telegramBusy = true;
+  const buttons = [...$('telegram-settings').querySelectorAll('button')];
+  buttons.forEach(button => { button.disabled = true; });
+  try {
+    const response = await fetch('/api/telegram',{method:'POST',
+      headers:{'Content-Type':'application/json','X-Settings-Token':settingsToken},
+      body:JSON.stringify({action,mode:$('tg-mode').value,...values})});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    updateTelegram(data);
+    return data;
+  } finally {
+    telegramBusy = false;
+    buttons.forEach(button => { button.disabled = false; });
+    $('review-send').disabled = telegramState.running;
+  }
+}
+async function runTelegramAction(action, values) {
+  try {
+    $('tg-status').textContent = 'Выполняем действие Telegram…';
+    await telegramAction(action,values);
+    if (action === 'config') $('tg-api-hash').value = '';
+  } catch (error) {
+    $('tg-status').textContent = error.message;
+    $('send-status').textContent = error.message;
+    $('send-status').dataset.state = 'problem';
+    $('journal-status').textContent = 'Действие не выполнено. Причина: '+error.message;
+    $('journal-status').dataset.state = 'problem';
+  }
+}
+document.querySelectorAll('[data-tg-action]').forEach(button => button.addEventListener('click',() => {
+  const action = button.dataset.tgAction;
+  const values = action === 'config' ? {
+    apiId:$('tg-api-id').value.trim(),apiHash:$('tg-api-hash').value.trim(),phone:$('tg-phone').value.replace(/[^+0-9]/g,'')
+  } : {};
+  runTelegramAction(action,values);
+}));
+$('tg-mode').addEventListener('change',()=>{
+  $('api-settings').hidden=$('tg-mode').value!=='api';
+  $('web-settings').hidden=$('tg-mode').value!=='web';
+  loadTelegram().catch(e=>$('web-status').textContent=e.message);
+});
+$('web-pair').addEventListener('click',async()=>{
+  try {const response=await fetch('/api/telegram',{method:'POST',headers:{'Content-Type':'application/json','X-Settings-Token':settingsToken},body:JSON.stringify({action:'web-pair'})});
+  const data=await response.json();if(!response.ok)throw Error(data.error);
+  $('web-status').textContent='Ожидаем расширение. Если ответа нет, установи расширение и обнови страницу.';
+  window.postMessage({type:'FIRST_QUESTION_PAIR',key:data.key},location.origin);
+  }catch(e){$('web-status').textContent=e.message;}
+});
+window.addEventListener('message',e=>{if(e.source===window && e.origin===location.origin && e.data?.type==='FIRST_QUESTION_PAIRED' && e.data.ok)$('web-status').textContent='Расширение подключено. В Telegram Web нажми «Подключить эту вкладку».';});
+$('web-test').addEventListener('click',()=>runTelegramAction('test-saved'));
+$('web-check').addEventListener('click',()=>loadTelegram().catch(e=>$('web-status').textContent=e.message));
+$('tg-code-form').addEventListener('submit',async event => {
+  event.preventDefault();
+  const code = $('tg-code').value.trim();
+  $('tg-code').value = '';
+  await runTelegramAction('sign-in',{code});
+});
+$('tg-password-form').addEventListener('submit',async event => {
+  event.preventDefault();
+  const password = $('tg-password').value;
+  $('tg-password').value = '';
+  await runTelegramAction('password',{password});
+});
+$('pause-queue').addEventListener('click',() => runTelegramAction('pause'));
+$('resume-queue').addEventListener('click',() => runTelegramAction('resume'));
+$('review-send').addEventListener('click',() => {
+  if (!batch) {
+    $('send-status').textContent = 'Сначала нажми «Делать вопросы», чтобы найти экспертов.';
+    return;
+  }
+  if (!telegramState.account) {
+    $('send-status').textContent = telegramState.mode === 'web'
+      ? 'Не могу запустить рассылку: Telegram Web не подключён. Подключи расширение и нажми «Проверить связь».'
+      : 'Не могу запустить рассылку: аккаунт Telegram не подключён. Войди и нажми «Проверить Telegram».';
+    $('send-status').dataset.state = 'problem';
+    return;
+  }
+  const eligible = batch.items.filter(item => item.state === 'Готов' && item.channel === 'Telegram' && item.contact);
+  if (!eligible.length) {
+    const instagramOnly = batch.items.filter(item => item.state === 'Готов' && item.contacts?.Instagram && !item.contacts?.Telegram).length;
+    $('send-status').textContent = 'Нет личных Telegram-контактов для очереди.'+
+      (instagramOnly ? ' Есть '+instagramOnly+' Instagram-профилей: открой карточку, скопируй вопрос и отправь вручную.' :
+        ' В отчёт попадут только профили с доступным контактом.');
+    return;
+  }
+  previewItems = batch.items.filter(item => item.selected !== false && item.state === 'Готов' &&
+    item.channel === 'Telegram' && item.contact);
+  if (!previewItems.length) {
+    $('send-status').textContent = 'Отметь хотя бы один профиль с личным Telegram-контактом.';
+    return;
+  }
+  if (previewItems.some(item => !item.question.trim())) {
+    $('send-status').textContent = 'В выбранных карточках есть пустой вопрос.';
+    return;
+  }
+  $('send-account').textContent = 'От аккаунта '+telegramState.account.name+'. Сообщений — '+previewItems.length+'.';
+  $('send-preview').replaceChildren();
+  for (const item of previewItems) {
+    const row = document.createElement('div');
+    row.className = 'item';
+    const title = document.createElement('strong');
+    title.textContent = item.name+' · '+item.contact;
+    const message = document.createElement('p');
+    message.textContent = item.question;
+    row.append(title,message);
+    $('send-preview').append(row);
+  }
+  $('send-dialog').showModal();
+});
+$('cancel-send').addEventListener('click',() => $('send-dialog').close());
+$('confirm-send').addEventListener('click',async () => {
+  $('confirm-send').disabled = true;
+  try {
+    await telegramAction('enqueue',{batchId:batch.batchId,items:previewItems.map(item => ({id:item.id,question:item.question}))});
+    $('send-dialog').close();
+    $('send-status').textContent = 'Очередь Telegram запущена. Результаты появятся в журнале.';
+    $('send-status').dataset.state = '';
+  } catch (error) {
+    $('send-dialog').close();
+    $('send-status').textContent = error.message;
+    $('send-status').dataset.state = 'problem';
+    $('journal-status').textContent = 'Рассылка не запущена. Причина: '+error.message;
+    $('journal-status').dataset.state = 'problem';
+  } finally { $('confirm-send').disabled = false; }
+});
+function downloadText(name, text) {
+  const url = URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url; link.download = name; link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+$('export-journal').addEventListener('click',() => {
+  const lines = ['Telegram — журнал первых касаний',''];
+  for (const job of telegramState.jobs) lines.push(
+    job.name+' | @'+job.username+' | '+job.state,
+    'Текст: '+job.message,'Публикация: '+job.publication,
+    'Отправлено: '+(job.sentAt || 'не подтверждено'),job.error || '','');
+  downloadText('telegram-журнал.txt',lines.join('\n'));
+});
+setInterval(() => {
+  if (!telegramBusy && settingsToken) loadTelegram().catch(() => {
+    $('journal-status').textContent = 'Сервер недоступен. Проверь, запущено ли приложение.';
+    $('journal-status').dataset.state = 'problem';
+  });
+},3000);
+$('download').addEventListener('click', () => {
+  const lines = ['Первый вопрос — отчёт поиска', $('totals').textContent, ''];
+  for (const result of batch.sources) lines.push(result.source + ' | проверено: ' + result.found +
+    ' | отобрано: ' + result.matched + (result.note ? ' | ' + result.note : ''));
+  for (const item of batch.items) {
+    lines.push('', item.name + ' | ' + item.niche + ' | ' + item.source + ' | ' + item.state,
+      'Профиль: ' + item.profile, 'Публикация: ' + item.publication,
+      'Контакт: ' + (item.contact || 'не подтверждён'), 'Вопрос: ' + item.question);
+    if (item.followers !== undefined) lines.push('Подписчики: ' + (item.approximate ? '≈ ' : '') + item.followers);
+    if (item.oldest) lines.push('Первое публичное видео: ' + item.oldest.slice(0,10));
+  }
+  const url = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'первый-вопрос-отчёт.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+if (launchParams.has('queries')) Promise.all([reportRestored,settingsLoaded]).finally(() => $('search').requestSubmit());
+
+async function poolAction(data){
+ const settings=await (await fetch('/api/settings')).json();
+ const response=await fetch('/api/pool',{method:'POST',headers:{'Content-Type':'application/json','x-settings-token':settings.token},body:JSON.stringify(data)});
+ const result=await response.json();if(!response.ok)throw Error(result.error);return result;
+}
+async function loadPool(){
+ if(location.protocol==='file:')return;
+ const data=await (await fetch('/api/pool')).json();
+ $('pool-status').textContent='Проверено в запасе: '+data.verified+' · Ожидают проверки: '+data.pending+' · Уже выдано: '+data.issued+' · Отклонено: '+data.rejected;
+ const jobCounts=data.jobs.reduce((counts,job)=>(counts[job.state]=(counts[job.state]||0)+1,counts),{});
+ const recentJobs=data.jobs.filter(j=>j.state==='active'||j.state==='paused'||j.error).slice(-12);
+ $('pool-jobs').textContent='Очередь Instagram: '+(jobCounts.pending||0)+' ожидают · '+(jobCounts.active||0)+' выполняются · '+(jobCounts.done||0)+' завершены · '+(jobCounts.paused||0)+' остановлены'+(recentJobs.length?'\nПоследние статусы: '+recentJobs.map(j=>j.query+': '+j.state+(j.error?' — '+j.error:'')+(j.count!==undefined?' · ссылок '+j.count:'')).join(' | '):'');
+ $('pool-candidates').replaceChildren();
+ $('pool-telegram-contacts').replaceChildren();
+ if(data.telegramContacts?.length){const heading=document.createElement('p');heading.textContent='Telegram-ссылки в био Instagram: '+data.telegramContacts.length+' профилей. Ссылка не подтверждает, что это личный аккаунт; перед отправкой проверь получателя.';$('pool-telegram-contacts').append(heading);for(const record of data.telegramContacts){const row=document.createElement('p');row.append(makeLink(record.name,record.profile),document.createTextNode(' — '));for(const [i,link] of record.links.entries()){if(i)row.append(document.createTextNode(', '));row.append(makeLink(link.handle?'@'+link.handle:'ссылка-приглашение',link.url));} $('pool-telegram-contacts').append(row);}}
+ for(const record of data.candidates){
+  const row=document.createElement('div');row.className='item';
+  row.append(makeLink(record.item.name,record.item.profile));
+  const note=document.createElement('p');note.textContent=(record.item.reviewReason||record.item.service)+(record.error?' · Последняя проверка: '+record.error:'');row.append(note);
+  if(record.audit){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Снимок профиля и публикаций';details.append(summary);const snapshot=document.createElement('pre');snapshot.textContent=record.audit.text||'';snapshot.style.cssText='white-space:pre-wrap;max-height:260px;overflow:auto';details.append(snapshot);for(const post of record.audit.publications||[]){const p=document.createElement('p');p.textContent=post.text||'(без подписи)';if(post.url)p.append(document.createTextNode(' '),makeLink('Открыть публикацию',post.url));details.append(p);}row.append(details);}
+  const count=document.createElement('input');count.type='number';count.min=0;count.max=record.item.channel==='Instagram'?30000:5000;count.placeholder='Число подписчиков';count.setAttribute('aria-label','Число подписчиков '+record.item.name);
+  const niche=document.createElement('input');niche.value=record.item.niche||'';niche.placeholder='Ниша услуги';niche.setAttribute('aria-label','Ниша '+record.item.name);
+  const evidence=document.createElement('textarea');evidence.placeholder='Точная цитата, подтверждающая услугу';evidence.setAttribute('aria-label','Подтверждение услуги '+record.item.name);
+  const evidenceUrl=document.createElement('input');evidenceUrl.value=record.item.profile||'';evidenceUrl.placeholder='Ссылка на профиль или публикацию';evidenceUrl.setAttribute('aria-label','Источник подтверждения '+record.item.name);
+  const confirm=document.createElement('button');confirm.textContent='Проверил нишу и услугу — подтвердить';
+  confirm.onclick=async()=>{try{if(count.value==='')throw Error('Укажи число подписчиков.');await poolAction({action:'review',id:record.id,followers:Number(count.value),niche:niche.value,nicheAndService:true,serviceEvidence:evidence.value.trim(),evidenceUrl:evidenceUrl.value.trim()});await loadPool();}catch(e){$('pool-status').textContent=e.message;}};
+  const reject=document.createElement('button');reject.textContent='Не подходит';reject.onclick=async()=>{try{await poolAction({action:'review',id:record.id,reject:true});await loadPool();}catch(e){$('pool-status').textContent=e.message;}};
+  row.append(niche,count,evidence,evidenceUrl,confirm,reject);$('pool-candidates').append(row);
+ }
+}
+$('pool-fill').onclick=()=>{if(searching)return;$('search').dataset.reserve='1';$('search').requestSubmit();};
+$('pool-refresh').onclick=()=>loadPool().catch(e=>$('pool-status').textContent=e.message);
+$('pool-verify').onclick=async()=>{const b=$('pool-verify');b.disabled=true;$('pool-status').textContent='Проверяю до 50 кандидатов…';try{await poolAction({action:'verify'});await loadPool();}catch(e){$('pool-status').textContent=e.message;}finally{b.disabled=false;}};
+$('pool-take').onclick=async()=>{try{const data=await poolAction({action:'take'});batch={...data,items:data.items.map(item=>({...item,state:'Готов',selected:true}))};render();await loadPool();}catch(e){$('pool-status').textContent=e.message;}};
+function expandedInstagramQueries(){
+ const base=$('queries').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ const seeds=$('ig-seed-profiles').value.split('\n').map(line=>line.split('|').slice(1).join('|').trim()).filter(Boolean);
+ const niches=[...new Set([...base.filter(q=>!/^https?:\/\//i.test(q)),...seeds])];
+ if(!niches.length)throw Error('Добавь хотя бы одну нишу или профиль-ориентир с нишей после |.');
+ if(niches.length>50)throw Error('Сейчас поддерживается до 50 разных ниш. Удали лишние строки.');
+ const variants=['услуги','специалист','эксперт','консультация','портфолио','кейсы','отзывы','стоимость','запись','онлайн','Москва','Санкт-Петербург','Казань','Краснодар','Екатеринбург'];
+ const amount=Number($('ig-query-expansion').value);
+ return [...new Set(niches.flatMap(niche=>[niche,...variants.slice(0,amount).map(suffix=>niche+' '+suffix)]))];
+}
+$('ig-seed-profiles').addEventListener('input',()=>{
+ const links=$('ig-seed-links');links.replaceChildren();
+ for(const line of $('ig-seed-profiles').value.split('\n')){
+  const raw=line.split('|')[0].trim();if(!raw)continue;
+  try{const url=new URL(/^https?:\/\//i.test(raw)?raw:'https://www.instagram.com/'+raw.replace(/^@/,''));if(url.hostname!=='instagram.com'&&!url.hostname.endsWith('.instagram.com'))continue;const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Открыть профиль-ориентир';links.append(a,document.createElement('br'));}catch{}
+ }
+});
+$('ig-auto-start').onclick=async()=>{try{const queries=expandedInstagramQueries();$('pool-status').textContent='Готовлю очередь: '+queries.length+' запросов по нишам и ориентирам…';await poolAction({action:'start',queries});await loadPool();}catch(e){$('pool-status').textContent=e.message;}};
+$('ig-auto-stop').onclick=async()=>{try{await poolAction({action:'stop'});await loadPool();}catch(e){$('pool-status').textContent=e.message;}};
+loadPool().catch(()=>{});
+setInterval(()=>{if(!document.hidden)loadPool().catch(()=>{});},15000);
+</script></body></html>

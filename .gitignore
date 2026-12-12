@@ -1,0 +1,25 @@
+# Local credentials and account state
+.env
+.keys.json
+.keys-*.tmp
+.web-bridge-key
+.telegram.json
+.telegram-*.tmp
+
+# Local CRM data, candidates, reports and outgoing drafts
+.prospect-pool.json
+.prospect-pool.tmp
+.search-memory.json
+.search-memory.tmp
+.last-report.json
+.outbox.json
+.outbox-*.tmp
+.web-outbox.json
+.web-outbox-*.tmp
+data/
+reports/
+
+# Runtime and OS files
+node_modules/
+.DS_Store
+*.log
